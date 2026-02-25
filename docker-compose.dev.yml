@@ -1,0 +1,28 @@
+version: "3.9"
+
+# Development overrides — mount source for hot-reload
+services:
+  frontend:
+    build:
+      target: builder          # Use the builder stage (has devDeps)
+    command: npm run dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+
+  backend:
+    build:
+      target: builder
+    command: npm run dev
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=development
+      - APP_VERSION=dev
